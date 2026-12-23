@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Student Career Assistant - explore roles, skills, qualifications, and career paths." />
+  <title>Student Career Assistant</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Career Assistant navigation">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">SC</div>
+        <div>
+          <p class="brand-name">Student Career</p>
+          <p class="brand-name">Assistant</p>
+        </div>
+      </div>
+
+      <div class="sidebar-divider"></div>
+      <p class="sidebar-label">Explore a topic</p>
+      <div class="topic-pills" id="topicPills" role="group" aria-label="Career topics">
+        <button class="topic-pill" data-prompt="What does a data scientist do?">Roles</button>
+        <button class="topic-pill" data-prompt="What skills are required for a successful career?">Skills</button>
+        <button class="topic-pill" data-prompt="What qualifications do I need for this career?">Qualifications</button>
+        <button class="topic-pill" data-prompt="How can I choose the right career path?">Career paths</button>
+      </div>
+
+      <div class="sidebar-bottom">
+        <p class="sidebar-note">A focused guide for your next career step.</p>
+        <p class="dataset-count" id="datasetCount">Loading career FAQs...</p>
+        <button class="secondary-button full-width" id="clearButton" type="button">Clear conversation</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Career guidance platform</p>
+          <h1>Find your next direction</h1>
+          <p class="page-subtitle">Ask a question about careers, skills, qualifications, or professional growth.</p>
+        </div>
+        <div class="header-actions">
+          <div class="status-chip" id="loadStatus" role="status">Preparing your career guide</div>
+        </div>
+      </header>
+
+      <section class="metrics-grid" aria-label="Career guide overview">
+        <article class="metric-card">
+          <span class="metric-label">Career FAQs</span>
+          <strong class="metric-value" id="faqMetric">—</strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Career areas</span>
+          <strong class="metric-value" id="roleMetric">—</strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Search mode</span>
+          <strong class="metric-value metric-text">Instant</strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Support</span>
+          <strong class="metric-value metric-text">24 / 7</strong>
+        </article>
+      </section>
+
+      <section class="workspace-grid">
+        <article class="info-card">
+          <div class="card-icon" aria-hidden="true">✦</div>
+          <h2>Start with a question</h2>
+          <p>Get a concise answer from the career FAQ guide.</p>
+          <h3>Try asking:</h3>
+          <ul class="example-list">
+            <li>What does a UX designer do?</li>
+            <li>Which skills should I learn for cybersecurity?</li>
+            <li>How do I prepare for a career in finance?</li>
+          </ul>
+        </article>
+
+        <article class="chat-card">
+          <div class="chat-header">
+            <div>
+              <p class="eyebrow">Your personal guide</p>
+              <h2>Career conversation</h2>
+            </div>
+            <span class="online-indicator"><span></span> Ready</span>
+          </div>
+          <div class="messages" id="messages" aria-live="polite">
+            <div class="empty-state" id="emptyState">
+              <div class="empty-icon" aria-hidden="true">⌕</div>
+              <p>Your answers will appear here.</p>
+              <span>Ask your first career question below.</span>
+            </div>
+          </div>
+          <form class="question-form" id="questionForm">
+            <label class="sr-only" for="questionInput">Ask a career question</label>
+            <input id="questionInput" type="text" placeholder="Ask a career question..." autocomplete="off" maxlength="500" />
+            <button class="send-button" type="submit" aria-label="Send question">➜</button>
+          </form>
+          <p class="input-hint">Press Enter to send your question</p>
+        </article>
+      </section>
+      <footer class="page-footer">Student Career Assistant · Career guidance made simple</footer>
+    </main>
+  </div>
+  <script src="career-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
